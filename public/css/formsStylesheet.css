@@ -1,0 +1,87 @@
+.title{
+    color: #ffffff;
+    font-size: 16pt;
+  }
+
+.sousaban{
+    font-size: 16pt;
+    color: #ffffff;
+  }
+
+.btn-container {
+  text-align: center;
+}
+
+button {
+  width: 15%;
+  height: 50px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+
+/* ポップアップメッセージを隠す */
+.hidden {
+  display: none;
+}
+
+/* ポップアップメッセージを画面右下に配置 */
+#btn1-text {
+  height: 72px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #ddd;
+  font-weight: bold;
+  text-align: center;
+  line-height: 72px;
+  position: fixed;
+  left: 5%;
+  top: 10%;
+}
+
+#btn2-text {
+  height: 72px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #ddd;
+  font-weight: bold;
+  text-align: center;
+  line-height: 72px;
+  position: fixed;
+  left: 5%;
+  top: 10%;
+}
+
+#btnTime-text {
+  height: 72px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #ddd;
+  font-weight: bold;
+  text-align: center;
+  line-height: 72px;
+  position: fixed;
+  left: 5%;
+  top: 10%;
+}
+
+/* ポップアップアニメーションを3秒かけて実行 */
+.popup-message {
+  animation: popup 3s forwards;
+}
+
+@keyframes popup {
+  0% {
+    transform: translateY(15%);
+    opacity: 0;
+  }
+  10%, 90% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(15%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}

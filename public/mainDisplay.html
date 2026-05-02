@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="jquery-3.6.0.min.js"></script>
+    <script src="mainScript.js"></script>
+    <link rel="stylesheet" href="css/stylesheet.css">
+    <meta charset="utf-8" />
+    <title>Platform display</title>
+</head>
+<body>
+
+<!-- 新しい画面レイアウト（16:9レスポンシブ） -->
+<div class="aspect-wrapper">
+    <div class="center-area">
+        <!-- 縦線 -->
+        <div class="vertical-line"></div>
+        
+        <!-- 横線（1本目・2本目） -->
+        <div class="horizontal-line h-line-1"></div>
+        <div class="horizontal-line h-line-2"></div>
+
+        <!-- 1段目（上） -->
+        <div class="content-left row-1">
+            <!-- 左3の領域 -->
+        </div>
+        <div class="content-right row-1">
+            <!-- 右2の領域 -->
+        </div>
+
+        <!-- 2段目（中） -->
+        <div class="content-left row-2"></div>
+        <div class="content-right row-2"></div>
+
+        <!-- 3段目（下） -->
+        <div class="content-left row-3"></div>
+        <div class="content-right row-3"></div>
+    </div>
+    
+    <!-- 下部のテロップ（流れる文字）エリア -->
+    <div class="bottom-area">
+        <marquee id="marqueeDisplay" class="info" scrollamount="20" bgcolor="#000000">ただいま運転体験は 0分 ほどの待ち時間でご案内しています。</marquee>
+    </div>
+</div>
+
+<!-- JSエラーを防ぐために残すダミー要素（画面には表示されません） -->
+<div class="hidden-system-elements">
+    <input type="number" id="trainIdBox1">
+    <input type="number" id="trainIdBox2">
+    <input type="number" id="infoTimeBox">
+    <img id="imagePlace1" src="">
+    <img id="imagePlace2" src="">
+    <img id="imagePlace3" src="">
+    <img id="imagePlace4" src="">
+    <div id="noriba1"></div>
+    <div id="noriba2"></div>
+    <span id="infoTime">0</span>
+</div>
+
+</body>
+</html>

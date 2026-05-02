@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="jquery-3.6.0.min.js"></script>
+  <script src="formsScript.js"></script>
+  <link rel="stylesheet" href="css/formsStylesheet.css">
+  <meta charset="utf-8" />
+  <title>Forms</title>
+</head>
+
+<body style="background-color: #333333; font-family: 'MS Pゴシック', sans-serif;">
+  <h1 class="title" style="text-align: center;">発車標　切替　入力欄</h1>
+
+  <br>
+
+  <p class="sousaban">
+    <br>
+    1番ID
+    <input type="number" style="width:200px;height:50px;" id="trainIdForms1">
+    <button id="noriba1" onclick="trainIdUpload1()">送信</button>
+    <br>
+    <br>
+    2番ID
+    <input type="number" style="width:200px;height:50px;" id="trainIdForms2">
+    <button id="noriba2" onclick="trainIdUpload2()">送信</button>
+    <br>
+    <br>
+    待ち時間
+    <input type="number" style="width:200px;height:50px;" id="infoTimeForms" value="0">
+    <button id="time" onclick="infoTimeUpload()">送信</button>
+    <br>
+    <br>
+    テロップ（流れる文字）
+    <input type="text" style="width:400px;height:50px;" id="marqueeForms" value="ただいま運転体験は 0分 ほどの待ち時間でご案内しています。">
+    <button id="marqueeBtn" onclick="marqueeUpload()">送信</button>
+    <br>
+    <br>
+    <a href="mainDisplay.html">メインディスプレイを開く</a>
+
+  </p>
+  <p id="btn1-text" class="hidden">1番線のIDを送信しました</p>
+  <p id="btn2-text" class="hidden">2番線のIDを送信しました</p>
+  <p id="btnTime-text" class="hidden">待ち時間を送信しました</p>
+  <p id="btnMarquee-text" class="hidden">テロップを送信しました</p>
+</body>
+
+</html>

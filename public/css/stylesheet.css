@@ -1,0 +1,139 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  /* Letterbox background (when screen is not 16:9) */
+  font-family: 'MS ゴシック', sans-serif;
+  overflow: hidden;
+
+  /* Flex to center the 16:9 wrapper */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* 縦向き対応の警告表示（縦向き時は非表示） */
+@media screen and (orientation: portrait) {
+  body::before {
+    content: "画面を横向きにしてください";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #202020;
+    color: #fff;
+    font-size: 2rem;
+    z-index: 9999;
+  }
+
+  .aspect-wrapper {
+    display: none !important;
+  }
+}
+
+.aspect-wrapper {
+  /* 常に16:9の比率を保つ */
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-height: 100vh;
+  max-width: calc(100vh * (16 / 9));
+  background-color: #707070;
+  /* 外周部分の色 */
+
+  /* CSS Gridによる画面分割 */
+  display: grid;
+  grid-template-columns: 25% 1fr 4%;
+  grid-template-rows: 12% 1fr 6%;
+}
+
+.center-area {
+  /* 中央部分に配置 */
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  background-color: #202020;
+
+  /* 3:2の横分割、1:1:1の縦分割（間の線はいずれも太さ2%） */
+  display: grid;
+  grid-template-columns: 3fr 2% 2fr;
+  grid-template-rows: 1fr 1% 1fr 1% 1fr;
+}
+
+.vertical-line {
+  background-color: #000000;
+  grid-column: 2 / 3;
+  grid-row: 1 / -1;
+  /* 全段を貫通 */
+  z-index: 2;
+  /* 線の重なり順（縦線を上にする） */
+}
+
+.horizontal-line {
+  background-color: #707070;
+  grid-column: 1 / -1;
+  /* 左右を貫通 */
+  z-index: 1;
+}
+
+.h-line-1 {
+  grid-row: 2 / 3;
+}
+
+.h-line-2 {
+  grid-row: 4 / 5;
+}
+
+.content-left {
+  grid-column: 1 / 2;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.content-right {
+  grid-column: 3 / 4;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.row-1 {
+  grid-row: 1 / 2;
+}
+
+.row-2 {
+  grid-row: 3 / 4;
+}
+
+.row-3 {
+  grid-row: 5 / 6;
+}
+
+/* 下部テロップエリア */
+.bottom-area {
+  grid-row: 3 / 4;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 100%;
+  background-color: #000000; /* マーキーの背景色に合わせるか任意 */
+  display: flex;
+  align-items: center;
+}
+
+.bottom-area marquee {
+  width: 100%;
+  height: 100%;
+  /* marquee自体の中身を縦中央に */
+  display: flex;
+  align-items: center;
+}
+
+/* （以下は以前のシステムのための非表示クラス） */
+.hidden-system-elements {
+  display: none;
+}
