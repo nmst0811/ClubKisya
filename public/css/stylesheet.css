@@ -1,17 +1,19 @@
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #000000;
-  /* Letterbox background (when screen is not 16:9) */
-  font-family: 'MS ゴシック', sans-serif;
-  overflow: hidden;
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
 
-  /* Flex to center the 16:9 wrapper */
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0px;
+  height: 100%;
+  background-color: #000;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100vh;
-  width: 100vw;
 }
 
 /* 縦向き対応の警告表示（縦向き時は非表示） */
@@ -32,108 +34,318 @@ body {
     z-index: 9999;
   }
 
-  .aspect-wrapper {
+  .frame {
     display: none !important;
   }
 }
 
-.aspect-wrapper {
-  /* 常に16:9の比率を保つ */
-  aspect-ratio: 16 / 9;
-  width: 100%;
-  max-height: 100vh;
-  max-width: calc(100vh * (16 / 9));
-  background-color: #707070;
-  /* 外周部分の色 */
-
-  /* CSS Gridによる画面分割 */
-  display: grid;
-  grid-template-columns: 25% 1fr 4%;
-  grid-template-rows: 12% 1fr 6%;
+/* a blue color as a generic focus style */
+button:focus-visible {
+  outline: 2px solid #4a90e2 !important;
+  outline: -webkit-focus-ring-color auto 5px !important;
 }
 
-.center-area {
-  /* 中央部分に配置 */
-  grid-column: 2 / 3;
-  grid-row: 2 / 3;
+a {
+  text-decoration: none;
+}
+
+@font-face {
+  font-family: "MS PGothic-Regular";
+  src: local("MS PGothic"), local("ＭＳ Ｐゴシック"), local("MS Pゴシック");
+}
+
+@font-face {
+  font-family: "MS Gothic-Regular";
+  src: local("MS Gothic"), local("ＭＳ ゴシック"), local("MS ゴシック");
+}
+
+@font-face {
+  font-family: "Arial-Bold";
+  src: local("Arial Bold"), local("Arial");
+  font-weight: bold;
+}
+
+.frame {
+  background-color: #404040;
+  width: 100%;
+  min-width: 1920px;
+  min-height: 1080px;
+  position: relative;
+  overflow: hidden;
+}
+
+.frame .panel-row-1 {
+  position: absolute;
+  top: 121px;
+  left: 676px;
+  width: 1200px;
+  height: 300px;
   background-color: #202020;
-
-  /* 3:2の横分割、1:1:1の縦分割（間の線はいずれも太さ2%） */
-  display: grid;
-  grid-template-columns: 3fr 2% 2fr;
-  grid-template-rows: 1fr 1% 1fr 1% 1fr;
 }
 
-.vertical-line {
+.frame .panel-row-2 {
+  position: absolute;
+  top: 431px;
+  left: 676px;
+  width: 1200px;
+  height: 300px;
+  background-color: #202020;
+}
+
+.frame .panel-row-3 {
+  position: absolute;
+  top: 741px;
+  left: 676px;
+  width: 1200px;
+  height: 300px;
+  background-color: #202020;
+}
+
+.frame .label-type {
+  top: 42px;
+  left: 784px;
+  font-family: "MS PGothic-Regular", Helvetica;
+  font-size: 48px;
+  white-space: nowrap;
+  position: absolute;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.frame .title-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  position: absolute;
+  width: 576px;
+  height: 164px;
+  top: 188px;
+  left: 52px;
+}
+
+.frame .title-text {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  font-family: "MS Gothic-Regular", Helvetica;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 72px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.frame .text-gothic-72 {
+  font-family: "MS Gothic-Regular", Helvetica;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 72px;
+  letter-spacing: 0;
+}
+
+.frame .header-dest1 {
+  position: absolute;
+  top: 431px;
+  left: 114px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "MS Gothic-Regular", Helvetica;
+  font-size: 72px;
+  text-align: center;
+  white-space: nowrap;
+  position: absolute;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.frame .header-dest2 {
+  position: absolute;
+  top: 438px;
+  left: 420px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "MS Gothic-Regular", Helvetica;
+  font-size: 72px;
+  text-align: center;
+  white-space: nowrap;
+  position: absolute;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.frame .header-dest-small {
+  font-size: 56px;
+}
+
+.frame .label-destination {
+  top: 42px;
+  left: 1040px;
+  font-family: "MS PGothic-Regular", Helvetica;
+  font-size: 48px;
+  white-space: nowrap;
+  position: absolute;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.frame .label-track {
+  top: 42px;
+  left: 1280px;
+  font-family: "MS PGothic-Regular", Helvetica;
+  font-size: 48px;
+  white-space: nowrap;
+  position: absolute;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.frame .img-dest-1 {
+  top: 171px;
+  position: absolute;
+  left: 959.5px;
+  transform: translateX(-50%);
+  height: 200px;
+  width: auto;
+  min-width: 385px;
+  max-width: 500px;
+  object-fit: cover;
+}
+
+.frame .img-dest-2 {
+  top: 481px;
+  position: absolute;
+  left: 959.5px;
+  transform: translateX(-50%);
+  height: 200px;
+  width: auto;
+  min-width: 385px;
+  max-width: 500px;
+  object-fit: cover;
+}
+
+.frame .img-train-1 {
+  top: 161px;
+  position: absolute;
+  left: 1561px;
+  width: 293px;
+  height: 220px;
+  aspect-ratio: 1.33;
+  object-fit: cover;
+}
+
+.frame .img-train-2 {
+  top: 471px;
+  position: absolute;
+  left: 1561px;
+  width: 293px;
+  height: 220px;
+  aspect-ratio: 1.33;
+  object-fit: cover;
+}
+
+.frame .track-group-1 {
+  top: 171px;
+  position: absolute;
+  left: 1246px;
+  width: 202px;
+  height: 200px;
+}
+
+.frame .track-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 200px;
+  background-color: #ffffff;
+  border-radius: 44px;
+}
+
+.frame .track-number {
+  position: absolute;
+  top: 26px;
+  left: 64px;
+  height: 147px;
+  display: flex;
+  align-items: center;
+  font-family: "Arial-Bold", Helvetica;
+  font-weight: 700;
+  color: #0000c0;
+  font-size: 128px;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.frame .track-group-2 {
+  top: 481px;
+  position: absolute;
+  left: 1246px;
+  width: 202px;
+  height: 200px;
+}
+
+.frame .marquee-container {
+  top: 818px;
+  left: 676px;
+  width: 1200px;
+  height: 145px;
+  display: flex;
+  align-items: center;
+  font-family: "MS Gothic-Regular", Helvetica;
+  font-size: 96px;
+  position: absolute;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0;
+  line-height: normal;
+  overflow: hidden;
+}
+
+.frame .marquee-container .marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 15s linear infinite;
+  will-change: transform;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(1200px);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.frame .right-black-bar {
+  position: absolute;
+  top: 121px;
+  left: 1515px;
+  width: 26px;
+  height: 920px;
   background-color: #000000;
-  grid-column: 2 / 3;
-  grid-row: 1 / -1;
-  /* 全段を貫通 */
-  z-index: 2;
-  /* 線の重なり順（縦線を上にする） */
 }
 
-.horizontal-line {
-  background-color: #707070;
-  grid-column: 1 / -1;
-  /* 左右を貫通 */
-  z-index: 1;
-}
-
-.h-line-1 {
-  grid-row: 2 / 3;
-}
-
-.h-line-2 {
-  grid-row: 4 / 5;
-}
-
-.content-left {
-  grid-column: 1 / 2;
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.content-right {
-  grid-column: 3 / 4;
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.row-1 {
-  grid-row: 1 / 2;
-}
-
-.row-2 {
-  grid-row: 3 / 4;
-}
-
-.row-3 {
-  grid-row: 5 / 6;
-}
-
-/* 下部テロップエリア */
-.bottom-area {
-  grid-row: 3 / 4;
-  grid-column: 1 / -1;
-  width: 100%;
-  height: 100%;
-  background-color: #000000; /* マーキーの背景色に合わせるか任意 */
-  display: flex;
-  align-items: center;
-}
-
-.bottom-area marquee {
-  width: 100%;
-  height: 100%;
-  /* marquee自体の中身を縦中央に */
-  display: flex;
-  align-items: center;
-}
-
-/* （以下は以前のシステムのための非表示クラス） */
 .hidden-system-elements {
   display: none;
 }

@@ -61,7 +61,7 @@ socket.on('StoCnewMarqueeText', function(newText){
     console.log('receiveNewMarqueeText', newText);
     const marquee = document.getElementById('marqueeDisplay');
     if (marquee) {
-        marquee.innerText = newText;
+        marquee.innerHTML = newText;
     }
 });
 

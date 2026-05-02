@@ -1,0 +1,254 @@
+.frame {
+    background-color: #6f6f6f;
+    width: 100%;
+    min-width: 1920px;
+    min-height: 1080px;
+    position: relative;
+}
+
+.frame .rectangle {
+    position: absolute;
+    top: 121px;
+    left: 676px;
+    width: 1200px;
+    height: 300px;
+    background-color: #202020;
+}
+
+.frame .div {
+    position: absolute;
+    top: 431px;
+    left: 676px;
+    width: 1200px;
+    height: 300px;
+    background-color: #202020;
+}
+
+.frame .rectangle-2 {
+    position: absolute;
+    top: 741px;
+    left: 676px;
+    width: 1200px;
+    height: 300px;
+    background-color: #202020;
+}
+
+.frame .text-wrapper {
+    top: 42px;
+    left: 784px;
+    font-family: "MS PGothic-Regular", Helvetica;
+    font-size: 48px;
+    white-space: nowrap;
+    position: absolute;
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.frame .flexcontainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    position: absolute;
+    width: 576px;
+    height: 164px;
+    top: 188px;
+    left: 52px;
+}
+
+.frame .text {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    font-family: "MS Gothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #ffffff;
+    font-size: 72px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.frame .span {
+    font-family: "MS Gothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #ffffff;
+    font-size: 72px;
+    letter-spacing: 0;
+}
+
+.frame .p {
+    top: 431px;
+    left: 114px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "MS Gothic-Regular", Helvetica;
+    font-size: 72px;
+    text-align: center;
+    white-space: nowrap;
+    position: absolute;
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.frame .text-wrapper-2 {
+    font-size: 64px;
+}
+
+.frame .text-wrapper-3 {
+    top: 42px;
+    left: 1040px;
+    font-family: "MS PGothic-Regular", Helvetica;
+    font-size: 48px;
+    white-space: nowrap;
+    position: absolute;
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.frame .text-wrapper-4 {
+    top: 42px;
+    left: 1280px;
+    font-family: "MS PGothic-Regular", Helvetica;
+    font-size: 48px;
+    white-space: nowrap;
+    position: absolute;
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.frame .element {
+    top: 171px;
+    position: absolute;
+    left: 767px;
+    width: 385px;
+    height: 200px;
+    aspect-ratio: 1.92;
+    object-fit: cover;
+}
+
+.frame .img {
+    top: 481px;
+    position: absolute;
+    left: 767px;
+    width: 385px;
+    height: 200px;
+    aspect-ratio: 1.92;
+    object-fit: cover;
+}
+
+.frame .element-2 {
+    top: 161px;
+    position: absolute;
+    left: 1561px;
+    width: 293px;
+    height: 220px;
+    aspect-ratio: 1.33;
+    object-fit: cover;
+}
+
+.frame .element-3 {
+    top: 471px;
+    position: absolute;
+    left: 1561px;
+    width: 293px;
+    height: 220px;
+    aspect-ratio: 1.33;
+    object-fit: cover;
+}
+
+.frame .group {
+    top: 171px;
+    position: absolute;
+    left: 1246px;
+    width: 202px;
+    height: 200px;
+}
+
+.frame .rectangle-3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 200px;
+    background-color: #ffffff;
+    border-radius: 44px;
+}
+
+.frame .text-wrapper-5 {
+    position: absolute;
+    top: 26px;
+    left: 64px;
+    height: 147px;
+    display: flex;
+    align-items: center;
+    font-family: "Arial-Bold", Helvetica;
+    font-weight: 700;
+    color: #0000c0;
+    font-size: 128px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.frame .group-2 {
+    top: 481px;
+    position: absolute;
+    left: 1246px;
+    width: 202px;
+    height: 200px;
+}
+
+.frame .text-wrapper-6 {
+    top: 818px;
+    left: 676px;
+    width: 1200px;
+    height: 145px;
+    display: flex;
+    align-items: center;
+    font-family: "MS Gothic-Regular", Helvetica;
+    font-size: 96px;
+    position: absolute;
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: 0;
+    line-height: normal;
+    overflow: hidden;
+}
+
+.frame .text-wrapper-6 .marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 15s linear infinite;
+    will-change: transform;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(1200px);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.frame .rectangle-4 {
+    position: absolute;
+    top: 121px;
+    left: 1515px;
+    width: 26px;
+    height: 920px;
+    background-color: #000000;
+}

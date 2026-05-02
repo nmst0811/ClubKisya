@@ -1,61 +1,59 @@
 <!DOCTYPE html>
 <html>
+
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
     <script src="/socket.io/socket.io.js"></script>
     <script src="jquery-3.6.0.min.js"></script>
     <script src="mainScript.js"></script>
     <link rel="stylesheet" href="css/stylesheet.css">
-    <meta charset="utf-8" />
     <title>Platform display</title>
 </head>
+
 <body>
-
-<!-- 新しい画面レイアウト（16:9レスポンシブ） -->
-<div class="aspect-wrapper">
-    <div class="center-area">
-        <!-- 縦線 -->
-        <div class="vertical-line"></div>
-        
-        <!-- 横線（1本目・2本目） -->
-        <div class="horizontal-line h-line-1"></div>
-        <div class="horizontal-line h-line-2"></div>
-
-        <!-- 1段目（上） -->
-        <div class="content-left row-1">
-            <!-- 左3の領域 -->
+    <div class="frame">
+        <div class="panel-row-1"></div>
+        <div class="panel-row-2"></div>
+        <div class="panel-row-3"></div>
+        <div class="label-type">種別</div>
+        <div class="title-container">
+            <p class="title-text"><span class="text-gothic-72">大阪公立大学高専</span></p>
+            <p class="title-text"><span class="text-gothic-72">汽車倶楽部</span></p>
         </div>
-        <div class="content-right row-1">
-            <!-- 右2の領域 -->
+        <p class="header-dest1"><span class="text-gothic-72">運転体験 </span>
+        </p>
+        <p class="header-dest2"><span class="header-dest-small">方面</span></p>
+        <div class="label-destination">行先</div>
+        <div class="label-track">のりば</div>
+        <img id="imagePlace1" class="img-dest-1" src="" alt="" style="visibility: hidden;"
+            onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" />
+        <img id="imagePlace2" class="img-train-1" src="" alt="" style="visibility: hidden;"
+            onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" />
+        <img id="imagePlace3" class="img-dest-2" src="" alt="" style="visibility: hidden;"
+            onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" />
+        <img id="imagePlace4" class="img-train-2" src="" alt="" style="visibility: hidden;"
+            onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" />
+        <div class="track-group-1" id="noriba1">
+            <div class="track-bg"></div>
+            <div class="track-number">1</div>
         </div>
-
-        <!-- 2段目（中） -->
-        <div class="content-left row-2"></div>
-        <div class="content-right row-2"></div>
-
-        <!-- 3段目（下） -->
-        <div class="content-left row-3"></div>
-        <div class="content-right row-3"></div>
+        <div class="track-group-2" id="noriba2">
+            <div class="track-bg"></div>
+            <div class="track-number">2</div>
+        </div>
+        <div class="marquee-container">
+            <span class="marquee" id="marqueeDisplay">ただいま運転体験は <span id="infoTime">0</span>分 ほどの待ち時間でご案内しています。</span>
+        </div>
+        <div class="right-black-bar"></div>
     </div>
-    
-    <!-- 下部のテロップ（流れる文字）エリア -->
-    <div class="bottom-area">
-        <marquee id="marqueeDisplay" class="info" scrollamount="20" bgcolor="#000000">ただいま運転体験は 0分 ほどの待ち時間でご案内しています。</marquee>
+
+    <!-- JSエラーを防ぐために残すダミー要素（画面には表示されません） -->
+    <div class="hidden-system-elements" style="display: none;">
+        <input type="number" id="trainIdBox1">
+        <input type="number" id="trainIdBox2">
+        <input type="number" id="infoTimeBox">
     </div>
-</div>
-
-<!-- JSエラーを防ぐために残すダミー要素（画面には表示されません） -->
-<div class="hidden-system-elements">
-    <input type="number" id="trainIdBox1">
-    <input type="number" id="trainIdBox2">
-    <input type="number" id="infoTimeBox">
-    <img id="imagePlace1" src="">
-    <img id="imagePlace2" src="">
-    <img id="imagePlace3" src="">
-    <img id="imagePlace4" src="">
-    <div id="noriba1"></div>
-    <div id="noriba2"></div>
-    <span id="infoTime">0</span>
-</div>
-
 </body>
+
 </html>
